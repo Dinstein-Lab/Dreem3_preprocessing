@@ -46,8 +46,7 @@ dreem_processing/
 ├── dreem_processor.py           # DreemProcessor class
 ├── eeg_feature_util.py          # EEG preprocessing & feature extraction utilities
 ├── power_filter.py              # Stage 2 quality filtering pipeline
-├── __init__.py
-└── legacy/                      # Archived older versions (not part of active pipeline)
+└── __init__.py# 
 ```
 
 ---
