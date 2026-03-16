@@ -1,0 +1,58 @@
+# Processing parameters for the Dreem EEG pipeline.
+# Update DATA_PATH, OUTPUT_PATH, and METADATA_PATH to match your system before running.
+
+DATA_PATH: '/path/to/raw/dreem/data/'
+OUTPUT_PATH: '/path/to/output/'
+METADATA_PATH: '/path/to/metadata/'
+
+# Processing steps configuration
+processing_steps:
+  SO_algorithm: 'dreem'    # 'dreem' or 'YASA'
+  skip_existing_part_1: False
+  process_channels: True
+  detect_nonwear: True
+  movement_analysis: True
+  extract_features: True
+  perform_sleep_scoring: True
+  overwrite: True
+  max_processes: 2
+  epoch_length: 30
+  min_file_size: 10485760  # Minimum file size in bytes (10 MB)
+  eeg_channels: [
+    "F7-O1",
+    "F8-O2",
+    "F8-O1",
+    "F7-O2",
+  ]
+
+data_cleaning_parameters:
+  # Features used for per-subject noise detection (Step One)
+  selected_features: ["kurtosis", "max_amplitude", "variance", "root_total_power"]
+  channels: ["F7-O1", "F7-O2", "F8-O1", "F8-O2"]
+  stat_time_range: [-40, 80]   # Epoch window for computing per-subject statistics
+  quantile: 0.75               # Quantile used for IQR calculation
+  iqr_threshold: 3             # Outlier multiplier (threshold = median + N * IQR)
+  epochs_from_onset: 80        # Epochs after sleep onset used for night-exclusion check
+  epochs_pre_onset: -40        # Epochs before sleep onset to include
+
+  # Features tracked across all subjects in Step Two plots
+  features_step_two: [
+    "kurtosis", "max_amplitude", "variance", "root_total_power",
+    "relative_power_delta",
+    "relative_power_theta",
+    "relative_power_alpha",
+    "relative_power_beta",
+    "spectral_slope",
+    "absolute_delta",
+    "absolute_theta",
+    "absolute_alpha",
+    "absolute_beta",
+  ]
+
+  # Features used for global threshold filtering in Step Two
+  features_to_filter: [
+    "kurtosis", "max_amplitude", "variance", "root_total_power",
+  ]
+
+  percentile_max: 0.95          # Global threshold: top percentile across all subjects
+  time_range_step_two: [-20, 240]  # Epoch range for Step Two statistics and plots
